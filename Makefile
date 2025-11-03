@@ -1,17 +1,24 @@
-GCC = gcc
+CC = gcc
 CFLAGS = -lm
 FOPENMP = -fopenmp -O3
 POSIX = -lpthread
 
-PROGRAMAS = mmClasicaOpenMP 
+PROGRAMAS = MM_Fork MM_Posix MM_OpenMP MM_FilasOpenMP
 
-All: $(PROGRAMAS)
+all: $(PROGRAMAS)
 
-mmClasicaFork:
-	$(GCC) $(CLFAGS) $@.c -o $@ 
+MM_Fork: mmClasicaFork.c
+	$(CC) $(CFLAGS) $< -o $@
 
-mmClasicaOpenMP:
-	$(GCC) $(CLFAGS) $@.c -o $@ $(FOPENMP)
+MM_Posix: mmClasicaPosix.c
+	$(CC) $(CFLAGS) $< -o $@ $(POSIX)
+
+MM_OpenMP: mmClasicaOpenMP.c
+	$(CC) $(CFLAGS) $< -o $@ $(FOPENMP)
+
+MM_FilasOpenMP: mmFilasOpenMP.c
+	$(CC) $(CFLAGS) $< -o $@ $(FOPENMP)
 
 clean:
-	$(RM) $(PROGRAMAS) 
+	rm -f $(PROGRAMAS)
+
